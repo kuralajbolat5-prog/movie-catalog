@@ -1,0 +1,39 @@
+<%- include('partials/head', { pageTitle }) %>
+<body class="app-shell auth-page">
+  <%- include('partials/header', { activePage: '' }) %>
+  <main class="auth-layout">
+    <aside class="auth-story">
+      <p class="eyebrow"><span class="live-dot"></span> ОТКРОЙТЕ МИР ХОРОШЕГО КИНО</p>
+      <h1>Ваш следующий любимый фильм <span>уже здесь.</span></h1>
+      <p>Создайте свою коллекцию, находите новые фильмы и делитесь впечатлениями.</p>
+      <div class="auth-art" aria-hidden="true"><span class="auth-art-orbit"></span><span class="auth-art-disc"></span><span class="auth-art-glow"></span></div>
+      <span class="auth-art-caption">МИР КИНО, СОБРАННЫЙ ДЛЯ ВАС</span>
+    </aside>
+    <section class="auth-card">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> На главную</a>
+      <p class="eyebrow">СОЗДАЙТЕ СВОЮ КОЛЛЕКЦИЮ</p>
+      <h2>Регистрация</h2>
+      <p class="auth-subtitle">Один аккаунт — целый мир кино.</p>
+      <form class="stacked-form" data-register-form>
+        <label>Имя
+          <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться?" minlength="1" required>
+        </label>
+        <label>Электронная почта
+          <input type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+        </label>
+        <label>Пароль
+          <input type="password" name="password" autocomplete="new-password" placeholder="Не менее 8 символов" minlength="8" required>
+        </label>
+        <label>Подтвердите пароль
+          <input type="password" name="passwordConfirmation" autocomplete="new-password" placeholder="Повторите пароль" minlength="8" required>
+        </label>
+        <p class="form-hint">Пароль хранится в защищённом виде.</p>
+        <button class="button button-accent button-wide" type="submit">Зарегистрироваться <span aria-hidden="true">→</span></button>
+        <p class="form-message" data-form-message role="status"></p>
+      </form>
+      <p class="auth-switch">Уже есть аккаунт? <a href="/login">Войти</a></p>
+    </section>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

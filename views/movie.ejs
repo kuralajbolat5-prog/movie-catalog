@@ -1,0 +1,95 @@
+<%- include('partials/head', { pageTitle }) %>
+<body class="app-shell detail-page">
+  <%- include('partials/header', { activePage: 'movies' }) %>
+
+  <main>
+    <section class="detail-hero">
+      <div class="detail-backdrop">
+        <% if (movie.poster) { %>
+          <img src="<%= movie.poster %>" alt="" data-poster-image>
+        <% } %>
+        <div class="detail-backdrop-shade"></div>
+      </div>
+      <div class="detail-hero-content content-section" data-movie-id="<%= movie.id %>">
+        <a class="back-link" href="/#catalog"><span aria-hidden="true">←</span> К каталогу</a>
+        <div class="detail-layout">
+          <div class="detail-poster-wrap">
+            <% if (movie.poster) { %>
+              <img class="detail-poster" src="<%= movie.poster %>" alt="Постер фильма «<%= movie.title %>»" data-poster-image>
+              <div class="poster-placeholder detail-poster-placeholder" hidden data-poster-placeholder><span>КК</span><small>ПОСТЕР НЕДОСТУПЕН</small></div>
+            <% } else { %>
+              <div class="poster-placeholder detail-poster-placeholder"><span>КК</span><small>ПОСТЕР НЕДОСТУПЕН</small></div>
+            <% } %>
+          </div>
+          <div class="detail-copy">
+            <p class="eyebrow"><span class="live-dot"></span> ФИЛЬМ ДНЯ</p>
+            <h1><%= movie.title %></h1>
+            <div class="detail-meta">
+              <span class="rating-pill"><span>★</span> <%= Number(movie.rating || 0).toFixed(1) %></span>
+              <span><%= movie.releaseYear %></span>
+              <span><%= movie.duration %> мин.</span>
+              <% if (movie.genre.length) { %>              <span><%= movie.genre.map((genre) => genreLabel(genre.name)).join(' · ') %></span><% } %>
+            </div>
+            <p class="detail-description"><%= movie.description %></p>
+            <div class="detail-actions">
+              <button class="button button-accent" type="button" data-favorite data-movie-id="<%= movie.id %>">
+                <span data-favorite-icon>＋</span> <span data-favorite-label>Добавить в мой список</span>
+              </button>
+              <a class="button button-glass" href="/api/movies.xml">Открыть XML-каталог</a>
+            </div>
+            <dl class="movie-facts">
+              <div><dt>Режиссёр</dt><dd><%= movie.director ? movie.director.name : 'Не указан' %></dd></div>
+              <div><dt>Актёры</dt><dd><%= movie.actors.map((actor) => actor.name).join(', ') || 'Не указаны' %></dd></div>
+              <div><dt>Жанр</dt><dd><%= movie.genre.map((genre) => genreLabel(genre.name)).join(', ') || 'Не указан' %></dd></div>
+              <div><dt>Продолжительность</dt><dd><%= movie.duration %> мин.</dd></div>
+              <div><dt>Год выпуска</dt><dd><%= movie.releaseYear %></dd></div>
+              <div><dt>Рейтинг</dt><dd>★ <%= Number(movie.rating || 0).toFixed(1) %> / 10</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section reviews-section" data-reviews data-movie-id="<%= movie.id %>">
+      <div class="section-heading">
+        <div><p class="eyebrow">МНЕНИЯ ЗРИТЕЛЕЙ</p><h2>Отзывы</h2></div>
+        <span class="section-caption" data-review-count>Загрузка отзывов</span>
+      </div>
+      <div class="review-form-card" data-review-access hidden>
+        <div>
+          <p class="eyebrow">ВАШЕ МНЕНИЕ</p>
+          <h3>Смотрели фильм? Оставьте отзыв.</h3>
+        </div>
+        <form class="review-form" data-review-form>
+          <label>Оценка
+            <select name="rating" required>
+              <option value="10">10 — Шедевр</option>
+              <option value="9">9 — Отлично</option>
+              <option value="8" selected>8 — Очень хорошо</option>
+              <option value="7">7 — Хорошо</option>
+              <option value="6">6 — Можно посмотреть</option>
+              <option value="5">5 — Средне</option>
+              <option value="4">4 — Ниже среднего</option>
+              <option value="3">3 — Не понравилось</option>
+              <option value="2">2 — Плохо</option>
+              <option value="1">1 — Не рекомендую</option>
+            </select>
+          </label>
+          <label class="review-comment">Ваш отзыв
+            <textarea name="comment" rows="3" maxlength="1000" placeholder="Чем запомнился фильм?" required></textarea>
+          </label>
+          <button class="button button-accent" type="submit">Опубликовать отзыв</button>
+          <p class="form-message" data-review-message role="status"></p>
+        </form>
+      </div>
+      <p class="signin-prompt" data-review-signin hidden><a href="/login">Войдите</a>, чтобы оставить отзыв.</p>
+      <div class="review-list" data-review-list>
+        <div class="skeleton skeleton-review"></div>
+        <div class="skeleton skeleton-review"></div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

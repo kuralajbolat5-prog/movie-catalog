@@ -1,0 +1,72 @@
+<%- include('partials/head', { pageTitle }) %>
+<body class="app-shell">
+  <%- include('partials/header', { activePage: '' }) %>
+  <main class="content-section admin-page" data-admin-movies>
+    <a class="back-link" href="/admin"><span aria-hidden="true">←</span> Панель администратора</a>
+    <div class="admin-heading">
+      <div><p class="eyebrow">АДМИНИСТРИРОВАНИЕ / КАТАЛОГ</p><h1>Управление фильмами</h1><p class="muted-copy">Добавляйте фильмы и редактируйте каталог.</p></div>
+    </div>
+    <div class="admin-denied" data-admin-denied hidden>
+      <p class="eyebrow">ДОСТУП К ПАНЕЛИ</p>
+      <h2>Требуются права администратора.</h2>
+      <a class="button button-outline" href="/login">Войти</a>
+    </div>
+    <div class="admin-dashboard-content" data-admin-content hidden>
+      <section class="surface-card movie-editor">
+        <div class="section-heading editor-heading">
+          <div><p class="eyebrow">НОВАЯ ЗАПИСЬ</p><h2>Добавить новый фильм</h2></div>
+          <span class="secure-label"><span>●</span> Только для администратора</span>
+        </div>
+        <div class="tmdb-import">
+          <label for="tmdb-id">Загрузить данные из TMDB
+            <input id="tmdb-id" type="number" min="1" step="1" placeholder="ID фильма в TMDB">
+          </label>
+          <button class="button button-outline" type="button" data-tmdb-import>Загрузить</button>
+          <p class="form-message" data-tmdb-message role="status"></p>
+        </div>
+        <form class="movie-editor-form" data-admin-movie-form>
+          <label>Название фильма
+            <input type="text" name="title" maxlength="160" required>
+          </label>
+          <label>Год выпуска
+            <input type="number" name="releaseYear" min="1888" required>
+          </label>
+          <label>Продолжительность (минуты)
+            <input type="number" name="duration" min="1" required>
+          </label>
+          <label>Рейтинг
+            <input type="number" name="rating" min="0" max="10" step="0.1" value="0" required>
+          </label>
+          <label>Жанры <span class="field-note">Можно выбрать несколько</span>
+            <select name="genre" multiple required data-genre-options></select>
+          </label>
+          <label>Актёры <span class="field-note">Можно выбрать несколько</span>
+            <select name="actors" multiple required data-actor-options></select>
+          </label>
+          <label class="editor-director">Режиссёр
+            <select name="director" required data-director-options><option value="">Выберите режиссёра</option></select>
+          </label>
+          <label class="editor-poster">Ссылка на постер
+            <input type="url" name="poster" placeholder="https://...">
+          </label>
+          <label class="editor-description">Описание
+            <textarea name="description" rows="4" maxlength="3000" required></textarea>
+          </label>
+          <div class="editor-actions">
+            <button class="button button-accent" type="submit">Добавить фильм</button>
+            <p class="form-message" data-form-message role="status"></p>
+          </div>
+        </form>
+      </section>
+      <section class="managed-movies">
+        <div class="section-heading">
+          <div><p class="eyebrow">ТЕКУЩАЯ КОЛЛЕКЦИЯ</p><h2>Фильмы в каталоге</h2></div>
+          <span class="section-caption" data-managed-count></span>
+        </div>
+        <div class="managed-list" data-managed-list><div class="skeleton skeleton-row"></div><div class="skeleton skeleton-row"></div></div>
+      </section>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

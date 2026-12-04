@@ -1,0 +1,44 @@
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Главная страница КиноКаталога">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M5 10.5h22v16H5z" fill="currentColor" />
+        <path d="M5 10.5 8 5h22l-3 5.5H5Z" fill="currentColor" opacity=".72" />
+        <path d="m11 5 4 5.5M19 5l4 5.5" stroke="#090a0f" stroke-width="2" />
+        <path d="m14 15 7 3.5-7 3.5v-7Z" fill="#090a0f" />
+      </svg>
+    </span>
+    <span>Кино<span class="brand-accent">Каталог</span></span>
+  </a>
+
+  <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" data-nav-toggle>
+    <span></span><span></span>
+  </button>
+
+  <nav class="primary-nav" id="primary-navigation" data-primary-nav>
+    <a class="nav-link <%= activePage === 'home' ? 'is-active' : '' %>" href="/">Главная</a>
+    <a class="nav-link" href="/#catalog">Фильмы</a>
+    <a class="nav-link" href="/#genres">Жанры</a>
+  </nav>
+
+  <form class="header-search" action="/" method="get" role="search" data-global-search-form>
+    <label class="sr-only" for="global-search">Поиск фильмов</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+    <input id="global-search" name="q" type="search" placeholder="Поиск фильмов..." data-global-search>
+    <kbd>/</kbd>
+  </form>
+
+  <div class="header-actions">
+    <div class="guest-actions" data-guest-actions>
+      <a class="login-link" href="/login">Войти</a>
+      <a class="button button-small button-accent" href="/register">Зарегистрироваться</a>
+    </div>
+    <div class="member-actions" data-member-actions hidden>
+      <a class="icon-link" href="/profile" aria-label="Личный кабинет" title="Личный кабинет">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg>
+      </a>
+      <a class="admin-link" href="/admin" data-admin-link hidden>Панель администратора</a>
+      <button class="logout-button" type="button" data-logout>Выйти</button>
+    </div>
+  </div>
+</header>

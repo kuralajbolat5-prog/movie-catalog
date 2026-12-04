@@ -1,0 +1,159 @@
+<%- include('partials/head', { pageTitle }) %>
+<body class="app-shell home-page">
+  <%- include('partials/header', { activePage: 'home' }) %>
+
+  <main>
+    <%
+      const featuredMovie = movies.length
+        ? movies.reduce((featured, movie) => !featured || movie.rating > featured.rating ? movie : featured, null)
+        : null;
+      const genreNames = [...new Set(movies.flatMap((movie) => movie.genre.map((genre) => genre.name)))].sort();
+      const releaseYears = [...new Set(movies.map((movie) => movie.releaseYear))].sort((a, b) => b - a);
+    %>
+    <section class="hero" data-hero data-empty="<%= featuredMovie ? 'false' : 'true' %>" data-tmdb-id="603">
+      <div class="hero-image-wrap">
+        <% if (featuredMovie && featuredMovie.poster) { %>
+          <img class="hero-image" src="<%= featuredMovie.poster %>" alt="" data-hero-image>
+        <% } %>
+        <div class="hero-shade"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> ВАШ КИНОТЕАТР ДОМА</p>
+        <h1 data-hero-title><%= featuredMovie ? featuredMovie.title : 'Истории, которые хочется пересматривать.' %></h1>
+        <div class="hero-meta" data-hero-meta>
+          <% if (featuredMovie) { %>
+            <span><%= featuredMovie.releaseYear %></span>
+            <% if (featuredMovie.genre.length) { %>
+              <span class="meta-divider"></span>
+              <span><%= featuredMovie.genre.map((genre) => genreLabel(genre.name)).join(' · ') %></span>
+            <% } %>
+            <span class="rating-pill"><span>★</span> <%= Number(featuredMovie.rating || 0).toFixed(1) %></span>
+          <% } else { %>
+            <span>Подборка для вашего киновечера</span>
+          <% } %>
+        </div>
+        <p class="hero-description" data-hero-description>
+          <%= featuredMovie ? featuredMovie.description : 'Откройте для себя фильмы, которые захочется пересматривать.' %>
+        </p>
+        <div class="hero-actions">
+          <% if (featuredMovie) { %>
+            <a class="button button-light" href="/movies/<%= featuredMovie.id %>">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"></path></svg>
+              Подробнее
+            </a>
+            <button class="button button-glass" type="button" data-favorite data-movie-id="<%= featuredMovie.id %>">
+              <span data-favorite-icon>＋</span> <span data-favorite-label>Добавить в мой список</span>
+            </button>
+          <% } else { %>
+            <a class="button button-light" href="#catalog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"></path></svg>
+              К фильмам
+            </a>
+            <span class="hero-note">Новые открытия — в одной коллекции.</span>
+          <% } %>
+        </div>
+      </div>
+      <div class="hero-progress" aria-hidden="true"><span></span></div>
+      <div class="hero-loading" data-hero-loading hidden><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="content-section catalog-section" id="catalog" data-catalog>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">КОЛЛЕКЦИЯ ФИЛЬМОВ</p>
+          <h2>Популярные фильмы</h2>
+        </div>
+        <p class="section-caption"><span data-visible-count><%= movies.length %></span> фильмов в каталоге</p>
+      </div>
+
+      <div class="catalog-toolbar" id="genres">
+        <label class="filter-search">
+          <span class="sr-only">Поиск по каталогу</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input type="search" placeholder="Название, актёр или ключевое слово" data-movie-search>
+        </label>
+        <label class="select-filter">
+          <span class="sr-only">Фильтр по жанру</span>
+          <select data-genre-filter>
+            <option value="">Все жанры</option>
+            <% genreNames.forEach((genreName) => { %>
+              <option value="<%= genreName.toLowerCase() %>"><%= genreLabel(genreName) %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label class="select-filter">
+          <span class="sr-only">Фильтр по году выпуска</span>
+          <select data-year-filter>
+            <option value="">Любой год</option>
+            <% releaseYears.forEach((year) => { %>
+              <option value="<%= year %>"><%= year %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label class="select-filter select-sort">
+          <span class="sr-only">Сортировка фильмов</span>
+          <select data-rating-sort>
+            <option value="featured">Популярные фильмы</option>
+            <option value="release-desc">Новинки</option>
+            <option value="rating-desc">Лучшие фильмы</option>
+            <option value="rating-asc">Сначала с низким рейтингом</option>
+          </select>
+        </label>
+      </div>
+
+      <% if (movies.length === 0) { %>
+        <div class="empty-state" data-empty-state>
+          <span class="empty-state-icon">✦</span>
+          <p class="eyebrow">СКОРО НА ЭКРАНЕ</p>
+          <h3>В каталоге пока нет фильмов.</h3>
+          <p>Войдите как администратор, чтобы добавить первый фильм в коллекцию.</p>
+          <a class="button button-outline" href="/login">Войти</a>
+        </div>
+      <% } else { %>
+        <div class="movie-grid" data-movie-grid aria-live="polite">
+          <% movies.forEach((movie, index) => { %>
+            <article
+              class="movie-card"
+              data-movie-card
+              data-title="<%= movie.title %>"
+              data-year="<%= movie.releaseYear %>"
+              data-rating="<%= Number(movie.rating || 0) %>"
+              data-genres="<%= movie.genre.map((genre) => genre.name.toLowerCase()).join('|') %>"
+              data-search-text="<%= `${movie.title} ${movie.description} ${movie.actors.map((actor) => actor.name).join(' ')}`.toLowerCase() %>"
+              style="--card-index: <%= index %>">
+              <div class="poster-frame">
+                <% if (movie.poster) { %>
+                  <img class="poster-image" src="<%= movie.poster %>" alt="Постер фильма «<%= movie.title %>»" loading="lazy" data-poster-image>
+                  <div class="poster-placeholder" hidden data-poster-placeholder><span>КК</span><small>ПОСТЕР НЕДОСТУПЕН</small></div>
+                <% } else { %>
+                  <div class="poster-placeholder"><span>КК</span><small>ПОСТЕР НЕДОСТУПЕН</small></div>
+                <% } %>
+                <span class="poster-index"><%= String(index + 1).padStart(2, '0') %></span>
+                <div class="card-hover-panel">
+                  <p><%= movie.description %></p>
+                  <a class="button button-light button-card" href="/movies/<%= movie.id %>">Подробнее <span>↗</span></a>
+                </div>
+              </div>
+              <div class="movie-card-info">
+                <div class="movie-card-title-row">
+                  <h3><a href="/movies/<%= movie.id %>"><%= movie.title %></a></h3>
+                  <span class="card-rating"><span>★</span> <%= Number(movie.rating || 0).toFixed(1) %></span>
+                </div>
+                <p class="card-meta"><span><%= movie.releaseYear %></span><% if (movie.genre.length) { %><span class="meta-divider"></span><span><%= movie.genre.map((genre) => genreLabel(genre.name)).join(', ') %></span><% } %></p>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+        <div class="empty-state filtered-empty" data-filter-empty hidden>
+          <span class="empty-state-icon">⌕</span>
+          <h3>Фильмы не найдены.</h3>
+          <button class="text-button" type="button" data-reset-filters>Сбросить фильтры</button>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

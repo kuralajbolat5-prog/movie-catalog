@@ -1,0 +1,32 @@
+<%- include('partials/head', { pageTitle }) %>
+<body class="app-shell auth-page">
+  <%- include('partials/header', { activePage: '' }) %>
+  <main class="auth-layout">
+    <aside class="auth-story">
+      <p class="eyebrow"><span class="live-dot"></span> ВАШ КИНОВЕЧЕР НАЧИНАЕТСЯ ЗДЕСЬ</p>
+      <h1>Кино объединяет <span>нас.</span></h1>
+      <p>Войдите, чтобы управлять списком фильмов и делиться впечатлениями о любимых картинах.</p>
+      <div class="auth-art" aria-hidden="true"><span class="auth-art-orbit"></span><span class="auth-art-disc"></span><span class="auth-art-glow"></span></div>
+      <span class="auth-art-caption">ВАШЕ МЕСТО УЖЕ ЖДЁТ</span>
+    </aside>
+    <section class="auth-card">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> На главную</a>
+      <p class="eyebrow">С ВОЗВРАЩЕНИЕМ</p>
+      <h2>Вход в систему</h2>
+      <p class="auth-subtitle">Продолжите знакомство с хорошим кино.</p>
+      <form class="stacked-form" data-login-form>
+        <label>Электронная почта
+          <input type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+        </label>
+        <label>Пароль
+          <input type="password" name="password" autocomplete="current-password" placeholder="Введите пароль" required>
+        </label>
+        <button class="button button-accent button-wide" type="submit">Войти <span aria-hidden="true">→</span></button>
+        <p class="form-message" data-form-message role="status"></p>
+      </form>
+      <p class="auth-switch">Впервые в КиноКаталоге? <a href="/register">Зарегистрироваться</a></p>
+    </section>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

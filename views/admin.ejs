@@ -1,0 +1,31 @@
+<%- include('partials/head', { pageTitle }) %>
+<body class="app-shell">
+  <%- include('partials/header', { activePage: '' }) %>
+  <main class="content-section admin-page" data-admin-dashboard>
+    <div class="admin-heading">
+      <div><p class="eyebrow">ПАНЕЛЬ АДМИНИСТРАТОРА</p><h1>Управляйте коллекцией фильмов.</h1><p class="muted-copy">Добавляйте фильмы и поддерживайте каталог в актуальном состоянии.</p></div>
+      <a class="button button-accent" href="/admin/movies">Управление фильмами <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="admin-denied" data-admin-denied hidden>
+      <p class="eyebrow">ДОСТУП К ПАНЕЛИ</p>
+      <h2>Требуются права администратора.</h2>
+      <p class="muted-copy">Войдите в аккаунт администратора, чтобы управлять каталогом.</p>
+      <a class="button button-outline" href="/login">Войти</a>
+    </div>
+    <div class="admin-dashboard-content" data-admin-content hidden>
+      <div class="admin-stat-grid">
+        <article class="stat-card"><span class="stat-icon">▣</span><p>Фильмов в каталоге</p><strong data-count-movies>—</strong></article>
+        <article class="stat-card"><span class="stat-icon">✦</span><p>Жанров</p><strong data-count-genres>—</strong></article>
+        <article class="stat-card"><span class="stat-icon">◉</span><p>Актёров</p><strong data-count-actors>—</strong></article>
+        <article class="stat-card"><span class="stat-icon">✎</span><p>Отзывов</p><strong data-count-reviews>—</strong></article>
+      </div>
+      <section class="surface-card admin-shortcuts">
+        <div><p class="eyebrow">БЫСТРОЕ ДЕЙСТВИЕ</p><h2>Добавьте новый фильм.</h2><p class="muted-copy">Заполните карточку вручную или загрузите сведения из TMDB.</p></div>
+        <a class="button button-light" href="/admin/movies">Добавить фильм</a>
+      </section>
+      <p class="form-message" data-admin-message role="status"></p>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
