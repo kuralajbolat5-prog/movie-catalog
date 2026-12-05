@@ -52,7 +52,7 @@ h1, h2, h3, p { margin-top: 0; }
   white-space: nowrap;
 }
 
-.app-shell { overflow: clip; }
+.app-shell { overflow-x: clip; }
 .content-section { width: min(var(--content-width), calc(100% - 64px)); margin-inline: auto; }
 
 .site-header {
